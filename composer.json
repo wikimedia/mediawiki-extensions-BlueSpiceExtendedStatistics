@@ -12,7 +12,8 @@
 	],
 	"require": {
 		"composer/installers": "~1.0|~2",
-		"mwstake/mediawiki-component-generictaghandler": "~3"
+		"mwstake/mediawiki-component-generictaghandler": "~3",
+		"mwstake/mediawiki-component-jwt": "~2"
 	},
 	"autoload": {
 		"psr-4": {
