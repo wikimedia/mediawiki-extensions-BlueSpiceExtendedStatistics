@@ -1,0 +1,221 @@
+.bs-statistics-dashboard-panel-wrapper {
+	margin-top: 10px;
+	margin-left: 10px;
+}
+
+.bs-extendedstatistics-dashboard-panel {
+	width: 100%;
+}
+
+/** Dashboard header **/
+
+.bs-extendedstatistics-dashboard-header {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	padding: 5px 30px 15px 30px;
+	border-bottom: 1px solid var( --bs-eclipse-border-neutral );
+
+	.bs-extendedstatistics-dashboard-header-col {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+}
+
+/** Weekly statistics **/
+.bs-extendedstatistics-weekly-statistics-wrapper {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 30px;
+	padding-left: 15px;
+	padding-right: 15px;
+	padding-bottom: 30px;
+	border-bottom: 1px solid var( --bs-eclipse-border-neutral );
+}
+
+/** Title dashboard **/
+
+.bs-extendedstatistics-title-dashboard-views-statistics-wrapper {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 30px;
+
+	p {
+		font-weight: 600;
+		line-height: 2.5;
+	}
+
+	& > div {
+		display: flex;
+		flex-direction: column;
+		width: 45%;
+
+		iframe {
+			height: 500px;
+			width: 100%;
+			margin-top: 5px;
+		}
+	}
+}
+
+/** "Most viewed" lists section **/
+.bs-extendedstatistics-dashboard-most-viewed-list-wrapper {
+	display: flex;
+	flex-flow: wrap;
+	justify-content: space-between;
+	margin-top: 20px;
+
+	p {
+		font-weight: 600;
+		line-height: 2.5;
+	}
+
+	.bs-extendedstatistics-dashboard-panel {
+		width: 48%;
+	}
+}
+
+.bs-extendedstatistics-time-range-picker {
+	display: flex;
+	align-items: center;
+	justify-content: space-evenly;
+	width: 250px;
+	margin-left: auto;
+	margin-top: 30px;
+	margin-bottom: -10px;
+
+	.oo-ui-iconWidget:first-child {
+		margin-right: 8px;
+	}
+
+	/** Field layout only wraps the dropdown to provide an invisible label, so it is sized like the dropdown **/
+	.oo-ui-fieldLayout {
+		flex-basis: 100%;
+		margin-top: 0;
+		margin-right: 8px;
+	}
+
+	.oo-ui-iconWidget:last-child {
+		/** Icon "zoomIn" is too small by default, set necessary dimensions to make icon bigger **/
+		width: 50px;
+		height: 30px;
+		margin-left: -6px;
+	}
+}
+
+.bs-extendedstatistics-dashboard-content-statistics-wrapper {
+	margin-top: 30px;
+
+	p {
+		font-weight: 600;
+		line-height: 2.5;
+	}
+
+	.bs-extendedstatistics-dashboard-content-statistics-section {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 25px;
+
+		& > div {
+			display: flex;
+			flex-direction: column;
+			width: 45%;
+
+			iframe {
+				height: 500px;
+				width: 100%;
+				margin-top: 5px;
+			}
+
+			.oo-ui-menuTagMultiselectWidget {
+				width: 60%;
+				margin-top: 20px;
+				margin-bottom: 5px;
+				margin-left: auto;
+			}
+		}
+	}
+}
+
+/**
+ * Has the same specificity as the "p" rules of the wrappers above,
+ * so it has to stay after them to override their font and line height
+ **/
+p.bs-extendedstatistics-dashboard-time-period-span {
+	margin-top: -13px;
+	font-size: 0.875rem;
+	font-weight: normal;
+	line-height: 1;
+	color: #b9b9b9;
+}
+
+.bs-extendedstatistics-weekly-statistics {
+	display: flex;
+	flex-direction: column;
+
+	.bs-extendedstatistics-weekly-statistics-heading {
+		display: flex;
+
+		p {
+			margin-left: 20px;
+			margin-top: auto;
+			margin-bottom: auto;
+			font-weight: 600;
+		}
+
+		.bs-extendedstatistics-weekly-tendency-icon-wrapper {
+			width: 100px;
+			height: 100px;
+			min-width: 100px;
+			border-radius: 100%;
+
+			&.bs-extendedstatistics-weekly-tendency-asc {
+				background-color: #b2df8a;
+				transform: rotate( -45deg );
+			}
+
+			&.bs-extendedstatistics-weekly-tendency-desc {
+				background-color: red;
+				transform: rotate( 45deg );
+			}
+
+			&.bs-extendedstatistics-weekly-tendency-eq {
+				background-color: #f28c00;
+			}
+
+			.oo-ui-iconWidget {
+				width: 100%;
+				height: 100%;
+				/** That is needed to make arrow smaller comparing to block size **/
+				border: 20px solid transparent;
+				background-color: transparent;
+				/** Makes the black SVG arrow appear white against the colored background **/
+				filter: invert( 1 );
+			}
+		}
+	}
+
+	.bs-extendedstatistics-weekly-statistics-content {
+		margin-top: 20px;
+
+		div {
+			display: flex;
+			justify-content: space-between;
+			padding-left: 15px;
+			line-height: 2.5;
+
+			span:first-child {
+				font-weight: 600;
+			}
+		}
+
+		div:not( :last-child ) {
+			border-bottom: 1px solid #f4f4f4;
+		}
+	}
+}
+
+.bs-extendedstatistics-title-dashboard-views-statistics-wrapper .bs-extendedstatistics-weekly-statistics {
+	margin-top: 100px;
+}

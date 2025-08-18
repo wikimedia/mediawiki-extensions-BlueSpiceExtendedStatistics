@@ -90,7 +90,8 @@
 				"BsDiagramEditsPerUser": "\\BsDiagramEditsPerUser::factory",
 				"BsDiagramSearches": "\\BsDiagramSearches::factory"
 			},
-			"PluginModules": []
+			"PluginModules": [],
+			"PageInsightsPluginModules": []
 		}
 	},
 	"ServiceWiringFiles": [
@@ -100,7 +101,24 @@
 		{
 			"path": "/bs-extendedstatistics/v1/metrics",
 			"class": "\\BlueSpice\\ExtendedStatistics\\Rest\\MetricsHandler",
-			"services": [ "BlueSpice.ExtendedStatistics.MetricStore", "ConfigFactory" ]
+			"services": [
+				"BlueSpice.ExtendedStatistics.MetricStore",
+				"BlueSpice.ExtendedStatistics.MetricReadFilter",
+				"ConfigFactory",
+				"UserFactory",
+				"UserIdentityLookup"
+			]
+		},
+		{
+			"method": "GET",
+			"path": "/bs-extendedstatistics/v1/jwt",
+			"class": "\\BlueSpice\\ExtendedStatistics\\Rest\\JwtEndpoint",
+			"services": [
+				"PermissionManager",
+				"UserFactory",
+				"MWStake.JWT.KeyManager",
+				"MWStake.JWT.TokenService"
+			]
 		}
 	],
 	"APIMetaModules": {
@@ -121,7 +139,19 @@
 		"extendedstatistics-viewspecialpage-aggregated"
 	],
 	"SpecialPages": {
-		"AggregatedStatistic": "\\BlueSpice\\ExtendedStatistics\\Special\\AggregatedStatistic"
+		"AggregatedStatistic": "\\BlueSpice\\ExtendedStatistics\\Special\\AggregatedStatistic",
+		"StatisticsDashboard": {
+			"class": "\\BlueSpice\\ExtendedStatistics\\Special\\StatisticsDashboard",
+			"services": [
+				"TitleFactory",
+				"ConfigFactory",
+				"NamespaceInfo",
+				"ConnectionProvider",
+				"BlueSpice.ExtendedStatistics.MetricStore",
+				"MWStake.JWT.KeyManager",
+				"MWStake.JWT.TokenService"
+			]
+		}
 	},
 	"JobClasses": {
 		"updateCollectionIndex": "\\BlueSpice\\ExtendedStatistics\\ExtendedSearch\\Job\\Snapshot"
@@ -141,14 +171,32 @@
 		"ExtendedStatisticsAlias": "languages/ExtendedStatistics.alias.php"
 	},
 	"load_composer_autoloader": true,
+	"ExtensionFunctions": [
+		"\\BlueSpice\\ExtendedStatistics\\Setup::init"
+	],
 	"Hooks": {
 		"LoadExtensionSchemaUpdates": [
 			"\\BlueSpice\\ExtendedStatistics\\Hook\\LoadExtensionSchemaUpdates\\AddSnapshotTable::callback",
 			"\\BlueSpice\\ExtendedStatistics\\Hook\\LoadExtensionSchemaUpdates\\AddMetricTable::callback"
 		],
-		"SetupAfterCache": "registerSnapshotGenerationCron"
+		"SetupAfterCache": "registerSnapshotGenerationCron",
+		"StandardDialogsRegisterPageInfoPanelModules": "standard-dialogs",
+		"BlueSpiceDiscoveryTemplateDataProviderAfterInit": "remove-related-workflows-action",
+		"SpecialPage_initList": "hide-statistics-dashboard"
 	},
 	"HookHandlers": {
+		"standard-dialogs": {
+			"class": "\\BlueSpice\\ExtendedStatistics\\HookHandler\\StandardDialogs"
+		},
+		"remove-related-workflows-action": {
+			"class": "\\BlueSpice\\ExtendedStatistics\\HookHandler\\RemoveRelatedWorkflowsAction"
+		},
+		"hide-statistics-dashboard": {
+			"class": "\\BlueSpice\\ExtendedStatistics\\HookHandler\\HideStatisticsDashboard",
+			"services": [
+				"ConfigFactory"
+			]
+		},
 		"registerSnapshotGenerationCron": {
 			"class": "\\BlueSpice\\ExtendedStatistics\\Hook\\AddGenerateSnapshotCron"
 		}
@@ -180,6 +228,16 @@
 			"public": false,
 			"value": "",
 			"description": "Static API token that grants read access to the metrics REST endpoint"
+		},
+		"StatisticsDashboardBaseUrl": {
+			"public": false,
+			"value": "",
+			"description": "Base URL which will be used to construct 'iframe' sources for the dashboard panels. The dashboard service is currently Grafana, so this is the URL of a Grafana solo panel dashboard"
+		},
+		"StatisticsDashboardJWTTTL": {
+			"public": false,
+			"value": 60,
+			"description": "Lifetime in seconds for the JWT tokens which log users into the dashboard service. Tokens are refreshed automatically on each panel interaction."
 		}
 	},
 	"ResourceModules": {
@@ -253,6 +311,78 @@
 		},
 		"ext.bluespice.extendedstatistics.droplet": {
 			"styles": "bluespice.statistics.droplet.css"
+		},
+		"ext.bluespice.extendedstatistics.dashboard": {
+			"packageFiles": [
+				"bluespice.statistics.dashboard.js",
+				"bs.extendedstatistics/ui/widget/TitleDashboard.js",
+				"bs.extendedstatistics/ui/widget/StatisticsDashboard.js",
+				"bs.extendedstatistics/ui/widget/DashboardPanel.js",
+				"bs.extendedstatistics/ui/widget/WeeklyStatisticsWidget.js",
+				"bs.extendedstatistics/ui/widget/TimeRangePickerWidget.js"
+			],
+			"styles": "bluespice.statistics.dashboard.less",
+			"messages": [
+				"bs-statistics-dashboard-header-namespaces",
+				"bs-statistics-dashboard-header-pages",
+				"bs-statistics-dashboard-header-users",
+				"bs-statistics-dashboard-weekly-statistics-heading-asc-edits",
+				"bs-statistics-dashboard-weekly-statistics-heading-desc-edits",
+				"bs-statistics-dashboard-weekly-statistics-heading-eq-edits",
+				"bs-statistics-dashboard-weekly-statistics-heading-asc-views",
+				"bs-statistics-dashboard-weekly-statistics-heading-desc-views",
+				"bs-statistics-dashboard-weekly-statistics-heading-eq-views",
+				"bs-statistics-dashboard-weekly-statistics-last-week-edits",
+				"bs-statistics-dashboard-weekly-statistics-last-week-views",
+				"bs-statistics-dashboard-weekly-statistics-previous-week-edits",
+				"bs-statistics-dashboard-weekly-statistics-previous-week-views",
+				"bs-statistics-dashboard-most-viewed-heading-page",
+				"bs-statistics-dashboard-most-viewed-heading-namespace",
+				"bs-statistics-dashboard-most-viewed-heading-category",
+				"bs-statistics-dashboard-content-statistics-heading",
+				"bs-statistics-dashboard-content-statistics-pages-per-namespace",
+				"bs-statistics-dashboard-content-statistics-pages-in-categories",
+				"bs-statistics-dashboard-content-statistics-new-pages-per-namespace",
+				"bs-statistics-dashboard-content-statistics-views-per-namespace",
+				"bs-statistics-dashboard-time-range-label",
+				"bs-statistics-dashboard-time-range-option-day",
+				"bs-statistics-dashboard-time-range-option-week",
+				"bs-statistics-dashboard-time-range-option-month",
+				"bs-statistics-dashboard-time-period-span-month",
+				"bs-statistics-dashboard-time-period-span-week",
+				"bs-statistics-dashboard-time-period-span-day",
+				"bs-statistics-title-dashboard-header-views",
+				"bs-statistics-title-dashboard-header-edits",
+				"bs-statistics-title-dashboard-number-of-views",
+				"bs-statistics-dashboard-namespace-placeholder"
+			],
+			"dependencies": [
+				"ext.bluespice",
+				"oojs",
+				"oojs-ui",
+				"oojs-ui.styles.icons-movement",
+				"oojs-ui.styles.icons-media",
+				"ext.oOJSPlus.widgets",
+				"mediawiki.api"
+			]
+		},
+		"ext.bluespice.extendedstatistics.infodialog": {
+			"packageFiles": [
+				"bluespice.statistics.InsightsInformationPage.js",
+				{
+					"name": "pluginModules.json",
+					"callback": "\\BlueSpice\\ExtendedStatistics\\PageInsightsPluginModules::getPluginModules"
+				}
+			],
+			"messages": [
+				"bs-statistics-info-dialog-outline",
+				"bs-statistics-info-dialog-tab-header",
+				"bs-statistics-info-dialog-tab-desc",
+				"bs-statistics-info-dialog-page-dashboard-label"
+			],
+			"dependencies": [
+				"ext.bluespice"
+			]
 		}
 	},
 	"ResourceFileModulePaths": {

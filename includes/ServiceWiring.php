@@ -6,6 +6,7 @@ use BlueSpice\ExtendedStatistics\IReport;
 use BlueSpice\ExtendedStatistics\ISnapshotProvider;
 use BlueSpice\ExtendedStatistics\ISnapshotStore;
 use BlueSpice\ExtendedStatistics\Metrics\IMetricCollector;
+use BlueSpice\ExtendedStatistics\Metrics\MetricReadFilter;
 use BlueSpice\ExtendedStatistics\Metrics\MetricStore;
 use BlueSpice\ExtendedStatistics\Metrics\MetricUpdater;
 use BlueSpice\ExtendedStatistics\SnapshotFactory;
@@ -92,6 +93,14 @@ return [
 
 	'BlueSpice.ExtendedStatistics.MetricStore' => static function ( MediaWikiServices $services ) {
 		return new MetricStore( $services->getConnectionProvider() );
+	},
+
+	'BlueSpice.ExtendedStatistics.MetricReadFilter' => static function ( MediaWikiServices $services ) {
+		return new MetricReadFilter(
+			$services->getPermissionManager(),
+			$services->getTitleFactory(),
+			$services->getConnectionProvider()
+		);
 	},
 
 	'BlueSpice.ExtendedStatistics.MetricUpdater' => static function ( MediaWikiServices $services ) {
