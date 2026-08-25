@@ -13,7 +13,8 @@
 	"requires": {
 		"MediaWiki": ">= 1.39.0",
 		"extensions": {
-			"BlueSpiceFoundation": ">= 4.3"
+			"BlueSpiceFoundation": ">= 4.3",
+			"HitCounters": "*"
 		},
 		"platform": {
 			"php": ">= 7.2",
@@ -53,6 +54,28 @@
 		"BlueSpiceExtendedStatistics": {
 			"SnapshotProviders": {},
 			"Reports": {},
+			"MetricCollectors": {
+				"pages": {
+					"class": "\\BlueSpice\\ExtendedStatistics\\Metrics\\Collector\\PageMetrics",
+					"services": [ "ConnectionProvider", "ContentLanguage" ]
+				},
+				"users": {
+					"class": "\\BlueSpice\\ExtendedStatistics\\Metrics\\Collector\\UserMetrics",
+					"services": [ "ConnectionProvider" ]
+				},
+				"edits": {
+					"class": "\\BlueSpice\\ExtendedStatistics\\Metrics\\Collector\\EditMetrics",
+					"services": [ "ConnectionProvider", "ContentLanguage" ]
+				},
+				"views": {
+					"class": "\\BlueSpice\\ExtendedStatistics\\Metrics\\Collector\\ViewMetrics",
+					"services": [
+						"ConnectionProvider",
+						"ContentLanguage",
+						"TitleFactory"
+					]
+				}
+			},
 			"SnapshotStores": {
 				"database": {
 					"class": "BlueSpice\\ExtendedStatistics\\SnapshotStore\\DatabaseStore",
@@ -72,6 +95,13 @@
 	},
 	"ServiceWiringFiles": [
 		"includes/ServiceWiring.php"
+	],
+	"RestRoutes": [
+		{
+			"path": "/bs-extendedstatistics/v1/metrics",
+			"class": "\\BlueSpice\\ExtendedStatistics\\Rest\\MetricsHandler",
+			"services": [ "BlueSpice.ExtendedStatistics.MetricStore", "ConfigFactory" ]
+		}
 	],
 	"APIMetaModules": {
 		"statistics-reports": "BlueSpice\\ExtendedStatistics\\Api\\ApiQueryReports"
@@ -112,7 +142,10 @@
 	},
 	"load_composer_autoloader": true,
 	"Hooks": {
-		"LoadExtensionSchemaUpdates": "\\BlueSpice\\ExtendedStatistics\\Hook\\LoadExtensionSchemaUpdates\\AddSnapshotTable::callback",
+		"LoadExtensionSchemaUpdates": [
+			"\\BlueSpice\\ExtendedStatistics\\Hook\\LoadExtensionSchemaUpdates\\AddSnapshotTable::callback",
+			"\\BlueSpice\\ExtendedStatistics\\Hook\\LoadExtensionSchemaUpdates\\AddMetricTable::callback"
+		],
 		"SetupAfterCache": "registerSnapshotGenerationCron"
 	},
 	"HookHandlers": {
@@ -142,6 +175,11 @@
 		"StatisticsSnapshotStoreType": {
 			"public": false,
 			"value": "database"
+		},
+		"StatisticsApiKey": {
+			"public": false,
+			"value": "",
+			"description": "Static API token that grants read access to the metrics REST endpoint"
 		}
 	},
 	"ResourceModules": {

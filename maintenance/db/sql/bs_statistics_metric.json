@@ -1,0 +1,69 @@
+[
+	{
+		"name": "bs_statistics_metric",
+		"comment": "BlueSpice: ExtendedStatistics - Stores daily statistics metrics",
+		"columns": [
+			{
+				"name": "sm_metric",
+				"type": "string",
+				"options": {
+					"length": 64,
+					"notnull": true
+				}
+			},
+			{
+				"name": "sm_date",
+				"comment": "Day (Y-m-d) the metric describes, in the timezone of the wiki",
+				"type": "string",
+				"options": {
+					"length": 10,
+					"notnull": true
+				}
+			},
+			{
+				"name": "sm_dim_type",
+				"comment": "Dimension the metric is broken down by, empty for totals",
+				"type": "string",
+				"options": {
+					"length": 32,
+					"notnull": true,
+					"default": ""
+				}
+			},
+			{
+				"name": "sm_dim_id",
+				"type": "string",
+				"options": {
+					"length": 191,
+					"notnull": true,
+					"default": ""
+				}
+			},
+			{
+				"name": "sm_dim_label",
+				"type": "string",
+				"options": {
+					"length": 255,
+					"notnull": true,
+					"default": ""
+				}
+			},
+			{
+				"name": "sm_value",
+				"type": "bigint",
+				"options": {
+					"notnull": true,
+					"default": 0
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "sm_date",
+				"columns": [ "sm_date" ],
+				"unique": false
+			}
+		],
+		"pk": [ "sm_metric", "sm_date", "sm_dim_type", "sm_dim_id" ]
+	}
+]
