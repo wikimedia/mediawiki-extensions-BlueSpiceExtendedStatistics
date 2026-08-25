@@ -3,6 +3,7 @@
 namespace BlueSpice\ExtendedStatistics\Hook;
 
 use BlueSpice\ExtendedStatistics\Process\GenerateSnapshot;
+use BlueSpice\ExtendedStatistics\Process\UpdateMetrics;
 use BlueSpice\ExtendedStatistics\Snapshot;
 use MediaWiki\Hook\SetupAfterCacheHook;
 use MediaWiki\MediaWikiServices;
@@ -46,6 +47,13 @@ class AddGenerateSnapshotCron implements SetupAfterCacheHook {
 				'class' => GenerateSnapshot::class,
 				'services' => [ 'BlueSpice.ExtendedStatistics.SnapshotGenerator' ],
 				'args' => [ Snapshot::INTERVAL_YEAR ],
+			]
+		] ) );
+
+		$cronManager->registerCron( 'bs-extendedstatistics-update-metrics', '30 1 * * *', new ManagedProcess( [
+			'export' => [
+				'class' => UpdateMetrics::class,
+				'services' => [ 'BlueSpice.ExtendedStatistics.MetricUpdater' ],
 			]
 		] ) );
 	}

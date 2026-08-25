@@ -5,6 +5,9 @@ use BlueSpice\ExtendedStatistics\DiagramFactory;
 use BlueSpice\ExtendedStatistics\IReport;
 use BlueSpice\ExtendedStatistics\ISnapshotProvider;
 use BlueSpice\ExtendedStatistics\ISnapshotStore;
+use BlueSpice\ExtendedStatistics\Metrics\IMetricCollector;
+use BlueSpice\ExtendedStatistics\Metrics\MetricStore;
+use BlueSpice\ExtendedStatistics\Metrics\MetricUpdater;
 use BlueSpice\ExtendedStatistics\SnapshotFactory;
 use BlueSpice\ExtensionAttributeBasedRegistry;
 use MediaWiki\MediaWikiServices;
@@ -75,6 +78,26 @@ return [
 		return new \BlueSpice\ExtendedStatistics\SnapshotGenerator(
 			$services->getService( 'ExtendedStatisticsSnapshotProviderFactory' ),
 			$services->getService( 'ExtendedStatisticsSnapshotStore' )
+		);
+	},
+
+	'BlueSpice.ExtendedStatistics.MetricCollectorFactory' => static function ( MediaWikiServices $services ) {
+		$registry = ExtensionRegistry::getInstance()->getAttribute(
+			'BlueSpiceExtendedStatisticsMetricCollectors'
+		);
+		return new AttributeRegistryFactory(
+			$registry, $services->getObjectFactory(), IMetricCollector::class
+		);
+	},
+
+	'BlueSpice.ExtendedStatistics.MetricStore' => static function ( MediaWikiServices $services ) {
+		return new MetricStore( $services->getConnectionProvider() );
+	},
+
+	'BlueSpice.ExtendedStatistics.MetricUpdater' => static function ( MediaWikiServices $services ) {
+		return new MetricUpdater(
+			$services->getService( 'BlueSpice.ExtendedStatistics.MetricCollectorFactory' ),
+			$services->getService( 'BlueSpice.ExtendedStatistics.MetricStore' )
 		);
 	},
 ];
