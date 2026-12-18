@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"bs-statistics-paging-page-size": "ورقے دا سائز",
@@ -11,5 +12,7 @@
 	"bs-statistics-aggregated-report-filter-interval-month": "مہیناں",
 	"bs-statistics-aggregated-report-filter-namespace": "ناں جاہ",
 	"bs-statistics-aggregated-report-filter-page": "ورقہ",
-	"bs-statistics-aggregated-report-filter-user": "ورتݨ آلا"
+	"bs-statistics-aggregated-report-filter-user": "ورتݨ آلا",
+	"bs-statistics-label-bar-chart": "پٹی چارٹ",
+	"bs-statistics-label-line-chart": "لکیر چارٹ"
 }
