@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"bs-statistics-paging-page-size": "ورقے دا سائز",
@@ -12,5 +13,7 @@
 	"bs-statistics-aggregated-report-filter-namespace": "ناں جاہ",
 	"bs-statistics-aggregated-report-filter-page": "ورقہ",
 	"bs-statistics-aggregated-report-filter-user": "ورتݨ آلا",
-	"bs-statistics-droplet-progress-name": "ترقی"
+	"bs-statistics-droplet-progress-name": "ترقی",
+	"bs-statistics-label-bar-chart": "پٹی چارٹ",
+	"bs-statistics-label-line-chart": "لکیر چارٹ"
 }
