@@ -5,6 +5,7 @@
 			"Alshamiri1",
 			"FiberAhmed",
 			"Meno25",
+			"Micharalo",
 			"NEHAOUA",
 			"Sonic N800",
 			"أَحمد",
@@ -50,5 +51,10 @@
 	"bs-statistics-aggregated-filter-category-namespace-notice": "قم بالتصفية إما حسب الفئات أو حسب مساحات الأسماء",
 	"bs-statistics-aggregated-report-error": "حدث خطأ!",
 	"bs-statistics-aggregated-report-loading": "تحميل البيانات...",
-	"bs-statistics-pref-excludeusers-help": "يمكن لبعض المستخدمين ، الذين يتمتعون بحقوق المسؤول على سبيل المثال ، تشويه الإحصائيات الموجودة في الصفحة. Special: ExtendedStatistics. يمكن استبعادها من النتائج الإحصائية."
+	"bs-statistics-pref-excludeusers-help": "يمكن لبعض المستخدمين ، الذين يتمتعون بحقوق المسؤول على سبيل المثال ، تشويه الإحصائيات الموجودة في الصفحة. Special: ExtendedStatistics. يمكن استبعادها من النتائج الإحصائية.",
+	"bs-statistics-dashboard-heading": "ويكي",
+	"bs-statistics-dashboard-header-users": "مستخدمون",
+	"bs-statistics-dashboard-time-period-span-day": "خلال الـ 24 ساعة الماضية",
+	"bs-statistics-dashboard-search-statistics-heading-no-results": "عمليات بحث دون نتائج",
+	"bs-statistics-title-dashboard-header-edits": "تعديلات"
 }

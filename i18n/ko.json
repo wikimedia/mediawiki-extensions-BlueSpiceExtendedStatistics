@@ -6,6 +6,7 @@
 			"Maoue",
 			"Tensama0415",
 			"Underbaaar",
+			"YeBoy371",
 			"Ykhwong"
 		]
 	},
@@ -46,5 +47,21 @@
 	"bs-statistics-aggregated-filter-category-namespace-notice": "분류 또는 이름공간에 따른 필터링",
 	"bs-statistics-aggregated-report-error": "오류가 발생했습니다!",
 	"bs-statistics-aggregated-report-loading": "데이터를 불러오는 중...",
-	"bs-statistics-pref-excludeusers-help": "관리자 권한을 가진 사용자 등 일부 사용자는 Special:ExtendedStatistics 문서의 통계를 왜곡할 수 있습니다. 이러한 사용자는 통계 결과에서 제외될 수 있습니다."
+	"bs-statistics-pref-excludeusers-help": "관리자 권한을 가진 사용자 등 일부 사용자는 Special:ExtendedStatistics 문서의 통계를 왜곡할 수 있습니다. 이러한 사용자는 통계 결과에서 제외될 수 있습니다.",
+	"bs-statistics-dashboard-heading": "위키",
+	"bs-statistics-dashboard-content-statistics-pages-per-namespace": "문서 수",
+	"bs-statistics-dashboard-content-statistics-new-pages-per-namespace": "새 문서 수",
+	"bs-statistics-dashboard-header-namespaces": "이름공간",
+	"bs-statistics-dashboard-header-pages": "문서",
+	"bs-statistics-dashboard-header-users": "사용자",
+	"bs-statistics-dashboard-time-period-span-month": "지난 30일 동안",
+	"bs-statistics-dashboard-time-period-span-week": "지난 7일 동안",
+	"bs-statistics-dashboard-time-period-span-day": "지난 24시간 동안",
+	"bs-statistics-title-dashboard-header-views": "보기",
+	"bs-statistics-title-dashboard-header-edits": "편집",
+	"bs-statistics-title-dashboard-number-of-views": "조회수",
+	"bs-statistics-dashboard-namespace-placeholder": "이름공간 선택",
+	"bs-statistics-dashboard-time-range-option-day": "지난 24시간",
+	"bs-statistics-dashboard-time-range-option-week": "지난 7일",
+	"bs-statistics-dashboard-time-range-option-month": "지난 30일"
 }

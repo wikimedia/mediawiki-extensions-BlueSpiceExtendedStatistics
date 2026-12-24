@@ -1,0 +1,18 @@
+{
+	"@metadata": {
+		"authors": [
+			"Samzaa007"
+		]
+	},
+	"bs-statistics-dashboard-weekly-statistics-heading-eq-edits": "ᥐᥣᥢ ᥛᥥᥰ ᥗᥖᥰ ᥟᥢ ᥔᥛᥳ ᥘᥭᥲ ᥖᥤ ᥘᥬᥰ ᥝᥨᥒᥲ ᥟᥢ ᥙᥨᥢᥳ ᥛᥣᥰ ᥘᥭᥳ",
+	"bs-statistics-dashboard-weekly-statistics-previous-week-edits": "ᥐᥣᥢ ᥛᥥᥰ ᥗᥖᥰ ᥘᥬᥰ ᥝᥨᥒᥲ ᥟᥩᥢ ᥖᥣᥒᥰ",
+	"bs-statistics-dashboard-header-users": "ᥚᥧᥲ ᥓᥬᥳ ᥖᥪᥰ",
+	"bs-statistics-dashboard-time-period-span-week": "ᥘᥬᥰ 7 ᥝᥢᥰ ᥟᥢ ᥙᥨᥢᥳ ᥛᥣᥰ ᥘᥭᥳ",
+	"bs-statistics-dashboard-time-period-span-day": "ᥘᥬᥰ 24 ᥛᥨᥒᥰ ᥟᥢ ᥙᥨᥢᥳ ᥛᥣᥰ ᥘᥭᥳ",
+	"bs-statistics-info-dialog-tab-desc": "ᥔᥥᥢᥲ ᥛᥣᥭᥴ ᥘᥙᥳ ᥟᥣᥢᥱ ᥟᥢ ᥐᥙᥴ ᥐᥣᥭᥱ ᥘᥣᥲ ᥘᥤᥐ ᥘᥢᥳ:",
+	"bs-statistics-title-dashboard-nosuchpage": "ᥘᥣᥲ ᥘᥤᥐ ᥟᥢ ᥟᥛᥱ ᥛᥤᥰ ᥕᥧᥱ",
+	"bs-statistics-title-dashboard-nosuchpage-text": "ᥘᥣᥲ ᥘᥤᥐ ᥟᥢ ᥕᥩᥢᥰ ᥛᥣᥰ ᥟᥛᥱ ᥛᥤᥰ.",
+	"bs-statistics-title-dashboard-number-of-views": "ᥞᥨᥝᥴ ᥘᥙᥳ ᥐᥣᥢ ᥑᥝᥲ ᥖᥨᥭᥰ",
+	"bs-statistics-dashboard-namespace-placeholder": "ᥘᥫᥐ namespace",
+	"bs-statistics-dashboard-time-range-option-month": "30 ᥝᥢᥰ ᥟᥢ ᥙᥨᥢᥳ ᥛᥣᥰ ᥘᥭᥳ"
+}
