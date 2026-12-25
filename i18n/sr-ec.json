@@ -26,5 +26,7 @@
 	"bs-statistics-aggregated-report-filter-user-multi": "Корисници",
 	"bs-statistics-aggregated-filter-category-namespace-notice": "Филтрирање или по категоријама или по именским просторима",
 	"bs-statistics-aggregated-report-error": "Дошло је до грешке!",
-	"bs-statistics-aggregated-report-loading": "Учитавање података..."
+	"bs-statistics-aggregated-report-loading": "Учитавање података...",
+	"bs-statistics-info-dialog-tab-header": "Статистике",
+	"bs-statistics-title-dashboard-number-of-views": "Број прегледа"
 }
