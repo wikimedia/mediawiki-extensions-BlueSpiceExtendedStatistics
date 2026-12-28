@@ -6,5 +6,10 @@
 	},
 	"bs-statistics-paging-page-size": "Էջի չափը",
 	"bs-statistics-aggregated-report-filter-category-multi": "Կատեգորիաներ",
-	"bs-statistics-aggregated-report-filter-interval-day": "Օր"
+	"bs-statistics-aggregated-report-filter-interval-day": "Օր",
+	"bs-statistics-dashboard-heading": "Վիքի",
+	"bs-statistics-dashboard-content-statistics-pages-per-namespace": "Էջերի քանակ",
+	"bs-statistics-dashboard-header-namespaces": "Անվանատարածքներ",
+	"bs-statistics-dashboard-header-users": "Մասնակիցներ",
+	"bs-statistics-info-dialog-tab-header": "Վիճակագրություն"
 }
