@@ -42,5 +42,6 @@
 	"bs-statistics-aggregated-filter-category-namespace-notice": "یا کیٹیگریاں نال فلٹر کرو یا ناں تھاں نال",
 	"bs-statistics-aggregated-report-error": "غلطی تھی ڳئی ہے!",
 	"bs-statistics-aggregated-report-loading": "ڈیٹا لوڈ تھیندا پئے...",
-	"bs-statistics-pref-excludeusers-help": "کجھ ورتن آلے، مثال منتظم حقاں آلے، صفحے Special:ExtendedStatistics تے شماریات بگاڑ سڳدن"
+	"bs-statistics-pref-excludeusers-help": "کجھ ورتن آلے، مثال منتظم حقاں آلے، صفحے Special:ExtendedStatistics تے شماریات بگاڑ سڳدن",
+	"bs-statistics-info-dialog-tab-header": "شماريات"
 }
